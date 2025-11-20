@@ -1,0 +1,33 @@
+{
+  "DC-PRIMARY-01": {
+    "host_id": "DC-PRIMARY-01",
+    "criticality": "high",
+    "host_type": "domain_controller"
+  },
+  "EXCHANGE-SERVER-01": {
+    "host_id": "EXCHANGE-SERVER-01",
+    "criticality": "high",
+    "host_type": "mail_server"
+  },
+  "FILE-SERVER-01": {
+    "host_id": "FILE-SERVER-01",
+    "criticality": "high",
+    "host_type": "file_server"
+  },
+  "WEB-SERVER-PROD-01": {
+    "host_id": "WEB-SERVER-PROD-01",
+    "criticality": "high",
+    "host_type": "web_server"
+  },
+  "WORKSTATION-ADMIN-007": {
+    "host_id": "WORKSTATION-ADMIN-007",
+    "criticality": "medium",
+    "host_type": "workstation"
+  },
+  "WORKSTATION-USER-042": {
+    "host_id": "WORKSTATION-USER-042",
+    "criticality": "low",
+    "host_type": "workstation"
+  }
+}
+

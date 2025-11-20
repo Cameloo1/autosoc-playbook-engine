@@ -1,0 +1,15 @@
+{
+  "alert_type": "phishing",
+  "sender": "newsletter@trusted-news.com",
+  "recipients": [
+    "john.doe@company.com"
+  ],
+  "subject": "Weekly Technology News Digest - Week of January 15",
+  "body": "Hello,\n\nThis week's technology news highlights:\n\n1. Latest developments in cloud security\n2. AI innovation in enterprise software\n3. Cybersecurity best practices\n\nRead more: https://trusted-news.com/weekly-digest\n\nBest regards,\nThe Trusted News Team",
+  "urls": [
+    "https://trusted-news.com/weekly-digest"
+  ],
+  "attachments": [],
+  "received_at": "2025-01-15T14:20:00Z",
+  "timestamp": "2025-01-15T14:20:00Z"
+}

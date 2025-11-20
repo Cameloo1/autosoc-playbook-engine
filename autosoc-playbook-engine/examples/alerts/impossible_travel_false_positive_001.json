@@ -1,0 +1,18 @@
+{
+  "alert_type": "impossible_travel",
+  "user_id": "bob.martinez",
+  "username": "bob.martinez",
+  "src_ip": "203.0.113.45",
+  "source_ip": "203.0.113.45",
+  "login_time": "2025-01-15T18:00:00Z",
+  "timestamp": "2025-01-15T18:00:00Z",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+  "device": "MacBook Pro",
+  "location": "New York, USA",
+  "country": "US",
+  "previous_login_ip": "192.168.1.150",
+  "previous_login_time": "2025-01-14T09:00:00Z",
+  "prev_timestamp": "2025-01-14T09:00:00Z",
+  "prev_location": "Boston, USA",
+  "prev_country": "US"
+}

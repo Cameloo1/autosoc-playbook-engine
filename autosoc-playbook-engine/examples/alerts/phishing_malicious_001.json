@@ -1,0 +1,27 @@
+{
+  "alert_type": "phishing",
+  "sender": "security@microsoft-account-reset.com",
+  "recipients": [
+    "john.doe@company.com",
+    "jane.smith@company.com",
+    "admin@company.com"
+  ],
+  "subject": "[Action Required] Update your password immediately",
+  "body": "Your Microsoft account has been flagged for suspicious activity. Please verify your account by clicking the link below:\n\nhttps://microsoft-account-reset.com/verify?id=abc123\n\nIf you do not take action within 24 hours, your account will be suspended.\n\nThank you,\nMicrosoft Security Team",
+  "urls": [
+    "https://microsoft-account-reset.com/verify?id=abc123",
+    "http://microsoft-account-reset.com/login"
+  ],
+  "attachments": [
+    {
+      "filename": "security_update.zip",
+      "hash": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+    },
+    {
+      "filename": "urgent_document.html",
+      "hash": "z9y8x7w6v5u4t3s2r1q0p9o8n7m6l5k4"
+    }
+  ],
+  "received_at": "2025-01-15T10:30:00Z",
+  "timestamp": "2025-01-15T10:30:00Z"
+}

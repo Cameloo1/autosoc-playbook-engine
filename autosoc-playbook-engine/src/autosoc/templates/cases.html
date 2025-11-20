@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Cases{% endblock %}
+
+{% block content %}
+  <section>
+    <h1>Cases</h1>
+    
+    <form method="get" action="/cases" style="margin-bottom: 1rem;">
+      <label for="status">Filter by Status:</label>
+      <select name="status" id="status" onchange="this.form.submit()">
+        <option value="">All Cases</option>
+        <option value="NEW" {% if filter_status == "NEW" %}selected{% endif %}>NEW</option>
+        <option value="IN_PROGRESS" {% if filter_status == "IN_PROGRESS" %}selected{% endif %}>IN_PROGRESS</option>
+        <option value="ESCALATED" {% if filter_status == "ESCALATED" %}selected{% endif %}>ESCALATED</option>
+        <option value="CONTAINED" {% if filter_status == "CONTAINED" %}selected{% endif %}>CONTAINED</option>
+        <option value="CLOSED" {% if filter_status == "CLOSED" %}selected{% endif %}>CLOSED</option>
+      </select>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Case ID</th>
+          <th>Alert ID</th>
+          <th>Status</th>
+          <th>Severity</th>
+          <th>Owner</th>
+          <th>Created At</th>
+          <th>Closed At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if cases %}
+          {% for case in cases %}
+            <tr>
+              <td><a href="/cases/{{ case.id }}">{{ case.id }}</a></td>
+              <td>{{ case.alert_id }}</td>
+              <td>
+                <span class="badge badge-{{ case.case_status.lower().replace('_', '-') }}">
+                  {{ case.case_status }}
+                </span>
+              </td>
+              <td>
+                {% if case.severity %}
+                  <span class="badge badge-{{ case.severity.lower() }}">{{ case.severity }}</span>
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td>{{ case.owner or "-" }}</td>
+              <td>{{ case.created_at.strftime('%Y-%m-%d %H:%M:%S') if case.created_at else "-" }}</td>
+              <td>{{ case.closed_at.strftime('%Y-%m-%d %H:%M:%S') if case.closed_at else "-" }}</td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 2rem; color: #7f8c8d;">
+              No cases found
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
+

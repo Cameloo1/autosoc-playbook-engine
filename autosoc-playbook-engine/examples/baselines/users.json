@@ -1,0 +1,57 @@
+{
+  "admin": {
+    "user_id": "admin",
+    "known_countries": ["US", "CA"],
+    "known_devices": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "Windows 10 Desktop"
+    ],
+    "last_login": {
+      "ip": "192.168.1.50",
+      "country": "US",
+      "city": "New York",
+      "timestamp": "2025-11-19T14:25:00Z"
+    }
+  },
+  "ceo.executive": {
+    "user_id": "ceo.executive",
+    "known_countries": ["US", "GB", "DE"],
+    "known_devices": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/120.0",
+      "macOS - Corporate Laptop"
+    ],
+    "last_login": {
+      "ip": "10.0.0.100",
+      "country": "GB",
+      "city": "London",
+      "timestamp": "2025-11-19T14:55:00Z"
+    }
+  },
+  "developer.john": {
+    "user_id": "developer.john",
+    "known_countries": ["US"],
+    "known_devices": [
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+    ],
+    "last_login": {
+      "ip": "198.51.100.10",
+      "country": "US",
+      "city": "Seattle",
+      "timestamp": "2025-11-19T08:00:00Z"
+    }
+  },
+  "alice.chen": {
+    "user_id": "alice.chen",
+    "known_countries": ["US", "CA"],
+    "known_devices": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    ],
+    "last_login": {
+      "ip": "192.168.1.100",
+      "country": "US",
+      "city": "San Francisco",
+      "timestamp": "2025-11-19T14:00:00Z"
+    }
+  }
+}
+

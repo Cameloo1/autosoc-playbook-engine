@@ -1,0 +1,19 @@
+{
+  "alert_type": "impossible_travel",
+  "user_id": "developer.john",
+  "username": "developer.john",
+  "src_ip": "203.0.113.45",
+  "source_ip": "203.0.113.45",
+  "login_time": "2025-11-19T16:15:00Z",
+  "timestamp": "2025-11-19T16:15:00Z",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+  "device": "macOS - New Device",
+  "location": "Toronto, Canada",
+  "country": "CA",
+  "previous_login_ip": "198.51.100.10",
+  "previous_login_time": "2025-11-19T08:00:00Z",
+  "prev_timestamp": "2025-11-19T08:00:00Z",
+  "prev_location": "Seattle, USA",
+  "prev_country": "US"
+}
+

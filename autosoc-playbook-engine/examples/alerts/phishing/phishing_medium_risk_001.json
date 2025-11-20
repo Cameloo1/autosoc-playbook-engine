@@ -1,0 +1,18 @@
+{
+  "alert_type": "phishing",
+  "sender": "newsletter@newservice.com",
+  "recipients": [
+    "employee1@company.com",
+    "employee2@company.com",
+    "employee3@company.com"
+  ],
+  "subject": "Netflix Subscription Renewal - Payment Required",
+  "body": "Your Netflix subscription will expire in 3 days.\n\nTo continue enjoying unlimited movies and TV shows, please update your payment information:\n\nhttp://newservice.com/netflix/renew\n\nThank you for being a valued Netflix customer.",
+  "urls": [
+    "http://newservice.com/netflix/renew"
+  ],
+  "attachments": [],
+  "received_at": "2025-11-19T12:00:00Z",
+  "timestamp": "2025-11-19T12:00:00Z"
+}
+

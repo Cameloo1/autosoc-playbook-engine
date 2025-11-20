@@ -1,0 +1,18 @@
+{
+  "alert_type": "impossible_travel",
+  "user_id": "alice.chen",
+  "username": "alice.chen",
+  "src_ip": "185.220.100.123",
+  "source_ip": "185.220.100.123",
+  "login_time": "2025-01-15T15:45:00Z",
+  "timestamp": "2025-01-15T15:45:00Z",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+  "device": "Windows 10",
+  "location": "Moscow, Russia",
+  "country": "RU",
+  "previous_login_ip": "192.168.1.100",
+  "previous_login_time": "2025-01-15T14:00:00Z",
+  "prev_timestamp": "2025-01-15T14:00:00Z",
+  "prev_location": "San Francisco, USA",
+  "prev_country": "US"
+}

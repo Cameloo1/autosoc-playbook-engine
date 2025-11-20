@@ -1,0 +1,15 @@
+{
+  "alert_type": "outbound_beacon",
+  "host_id": "FILE-SERVER-01",
+  "user_id": "backup_service",
+  "dst_ip": "192.0.2.150",
+  "dst_domain": "suspicious-backup-site.com",
+  "dst_port": 445,
+  "first_seen": "2025-11-19T11:00:00Z",
+  "last_seen": "2025-11-19T18:00:00Z",
+  "connections_count": 156,
+  "time_window_minutes": 420,
+  "process_name": "wscript.exe",
+  "process_path": "C:\\Users\\backup_service\\AppData\\Roaming\\wscript.exe"
+}
+

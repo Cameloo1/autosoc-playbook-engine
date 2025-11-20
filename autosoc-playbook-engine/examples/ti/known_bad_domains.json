@@ -1,0 +1,14 @@
+{
+  "microsoft-account-reset.com": "malicious",
+  "paypal-security-alerts.net": "malicious",
+  "amazon-account-security.com": "malicious",
+  "bankofamerica-alerts.org": "malicious",
+  "newservice.com": "suspicious",
+  "googledrive-update.com": "suspicious",
+  "c2-malware-campaign.net": "malicious",
+  "malicious-cc-domain.org": "malicious",
+  "suspicious-backup-site.com": "suspicious",
+  "c2-beaconing-domain.info": "malicious",
+  "c2-server.evil-domain.com": "malicious"
+}
+

@@ -1,0 +1,15 @@
+{
+  "alert_type": "outbound_beacon",
+  "host_id": "EXCHANGE-SERVER-01",
+  "user_id": "SYSTEM",
+  "dst_ip": "198.51.100.200",
+  "dst_domain": "malicious-cc-domain.org",
+  "dst_port": 8080,
+  "first_seen": "2025-11-19T10:00:00Z",
+  "last_seen": "2025-11-19T17:45:00Z",
+  "connections_count": 489,
+  "time_window_minutes": 465,
+  "process_name": "svchost.exe",
+  "process_path": "C:\\Users\\SYSTEM\\AppData\\Local\\Temp\\svchost.exe"
+}
+

@@ -1,0 +1,20 @@
+{
+  "alert_type": "phishing",
+  "sender": "noreply@amazon-account-security.com",
+  "recipients": [
+    "admin@company.com",
+    "it.support@company.com",
+    "security@company.com"
+  ],
+  "subject": "Amazon Account Verification Required - Suspicious Purchase Detected",
+  "body": "Hello,\n\nWe noticed a recent purchase on your Amazon account that may be unauthorized:\n\n- iPhone 15 Pro Max - $1,299.99\n- Shipping Address: Unknown Location\n\nIf this was not you, please click here to verify your account:\n\nhttp://amazon-account-security.com/verify?ref=12345\n\nIf you don't verify within 48 hours, we will charge your default payment method.\n\nThank you,\nAmazon Customer Service",
+  "urls": [
+    "http://amazon-account-security.com/verify?ref=12345",
+    "http://amazon-account-security.com/login",
+    "www.amazon-account-security.com/help"
+  ],
+  "attachments": [],
+  "received_at": "2025-11-19T10:15:00Z",
+  "timestamp": "2025-11-19T10:15:00Z"
+}
+

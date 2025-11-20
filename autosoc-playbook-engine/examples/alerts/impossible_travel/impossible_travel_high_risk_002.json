@@ -1,0 +1,19 @@
+{
+  "alert_type": "impossible_travel",
+  "user_id": "ceo.executive",
+  "username": "ceo.executive",
+  "src_ip": "103.152.112.162",
+  "source_ip": "103.152.112.162",
+  "login_time": "2025-11-19T15:00:00Z",
+  "timestamp": "2025-11-19T15:00:00Z",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/120.0",
+  "device": "Windows 11 - Unknown Device",
+  "location": "Mumbai, India",
+  "country": "IN",
+  "previous_login_ip": "10.0.0.100",
+  "previous_login_time": "2025-11-19T14:55:00Z",
+  "prev_timestamp": "2025-11-19T14:55:00Z",
+  "prev_location": "London, UK",
+  "prev_country": "GB"
+}
+

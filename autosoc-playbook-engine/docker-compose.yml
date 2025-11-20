@@ -1,0 +1,9 @@
+services:
+  autosoc:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./autosoc.db:/app/autosoc.db
+      - ./examples:/app/examples
+

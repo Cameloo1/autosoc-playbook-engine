@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block title %}Case {{ case.id }}{% endblock %}
+
+{% block content %}
+  <div class="case-detail">
+    <h1>Case #{{ case.id }}</h1>
+    
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>Status</strong>
+        <span class="badge badge-{{ case.case_status.lower().replace('_', '-') }}">
+          {{ case.case_status }}
+        </span>
+      </div>
+      <div class="info-item">
+        <strong>Severity</strong>
+        {% if case.severity %}
+          <span class="badge badge-{{ case.severity.lower() }}">{{ case.severity }}</span>
+        {% else %}
+          -
+        {% endif %}
+      </div>
+      <div class="info-item">
+        <strong>Owner</strong>
+        {{ case.owner or "-" }}
+      </div>
+      <div class="info-item">
+        <strong>Created At</strong>
+        {{ case.created_at.strftime('%Y-%m-%d %H:%M:%S') if case.created_at else "-" }}
+      </div>
+      <div class="info-item">
+        <strong>Closed At</strong>
+        {{ case.closed_at.strftime('%Y-%m-%d %H:%M:%S') if case.closed_at else "-" }}
+      </div>
+      <div class="info-item">
+        <strong>Alert ID</strong>
+        {{ case.alert_id }}
+      </div>
+    </div>
+
+    <form method="post" action="/cases/{{ case.id }}/status" style="margin-top: 1rem;">
+      <label for="status">Update Status:</label>
+      <select name="status" id="status" required>
+        <option value="NEW" {% if case.case_status == "NEW" %}selected{% endif %}>NEW</option>
+        <option value="IN_PROGRESS" {% if case.case_status == "IN_PROGRESS" %}selected{% endif %}>IN_PROGRESS</option>
+        <option value="ESCALATED" {% if case.case_status == "ESCALATED" %}selected{% endif %}>ESCALATED</option>
+        <option value="CONTAINED" {% if case.case_status == "CONTAINED" %}selected{% endif %}>CONTAINED</option>
+        <option value="CLOSED" {% if case.case_status == "CLOSED" %}selected{% endif %}>CLOSED</option>
+      </select>
+      <button type="submit" class="btn">Update Status</button>
+    </form>
+  </div>
+
+  <div class="case-detail">
+    <h2>Associated Alert</h2>
+    
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>Alert Type</strong>
+        {{ alert.alert_type }}
+      </div>
+      <div class="info-item">
+        <strong>Severity</strong>
+        {% if alert.severity %}
+          <span class="badge badge-{{ alert.severity.lower() }}">{{ alert.severity }}</span>
+        {% else %}
+          -
+        {% endif %}
+      </div>
+      <div class="info-item">
+        <strong>Status</strong>
+        {{ alert.status }}
+      </div>
+      <div class="info-item">
+        <strong>Score</strong>
+        {{ alert.score or "-" }}
+      </div>
+      <div class="info-item">
+        <strong>Created At</strong>
+        {{ alert.created_at.strftime('%Y-%m-%d %H:%M:%S') if alert.created_at else "-" }}
+      </div>
+      <div class="info-item">
+        <strong>Updated At</strong>
+        {{ alert.updated_at.strftime('%Y-%m-%d %H:%M:%S') if alert.updated_at else "-" }}
+      </div>
+    </div>
+
+    <h3 style="margin-top: 1.5rem;">Raw Data</h3>
+    <pre>{{ alert.raw_data | tojson(indent=2) }}</pre>
+
+    {% if alert.enriched_data %}
+      <h3 style="margin-top: 1.5rem;">Enriched Data</h3>
+      <pre>{{ alert.enriched_data | tojson(indent=2) }}</pre>
+    {% endif %}
+
+    {% if alert.score %}
+      <div style="margin-top: 1.5rem;">
+        <h3>Score: {{ alert.score }}</h3>
+        {% if alert.enriched_data and alert.enriched_data.get('score_breakdown') %}
+          <div style="margin-top: 0.5rem;">
+            <strong>Score Breakdown:</strong>
+            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+              {% for condition, points in alert.enriched_data.score_breakdown.items() %}
+                <li>{{ condition }}: {{ points }} points</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% if alert.alert_type == "phishing" or enriched.get("email_auth") or enriched.get("dns") or enriched.get("whois") or enriched.get("domaintools") %}
+    <div class="case-detail">
+      <h2>Email & Domain Enrichment</h2>
+
+      {% if enriched.get("email_auth") %}
+        <section class="case-section" style="margin-top: 1.5rem;">
+          <h3>Email Authentication</h3>
+          {% set email_auth = enriched.get("email_auth", {}) %}
+          <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+            <li><strong>SPF:</strong> 
+              {% if email_auth.get("spf_pass") is true %}Pass
+              {% elif email_auth.get("spf_pass") is false %}Fail
+              {% else %}Unknown{% endif %}
+            </li>
+            <li><strong>DKIM:</strong> 
+              {% if email_auth.get("dkim_pass") is true %}Pass
+              {% elif email_auth.get("dkim_pass") is false %}Fail
+              {% else %}Unknown{% endif %}
+            </li>
+            <li><strong>DMARC:</strong> 
+              {% if email_auth.get("dmarc_pass") is true %}Pass
+              {% elif email_auth.get("dmarc_pass") is false %}Fail
+              {% else %}Unknown{% endif %}
+              {% if email_auth.get("policy") %}
+                (policy: {{ email_auth.get("policy") }})
+              {% endif %}
+            </li>
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if enriched.get("dns") or enriched.get("reverse_dns") %}
+        <section class="case-section" style="margin-top: 1.5rem;">
+          <h3>DNS & Reverse DNS</h3>
+          {% set dns = enriched.get("dns", {}) %}
+          {% set rdns = enriched.get("reverse_dns", {}) %}
+          <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+            <li><strong>PTR record:</strong> {{ rdns.get("ptr_record") or "None" }}</li>
+            <li><strong>PTR matches sender domain:</strong>
+              {% if rdns.get("matches_sender_domain") is true %}Yes
+              {% elif rdns.get("matches_sender_domain") is false %}No
+              {% else %}Unknown{% endif %}
+            </li>
+            <li><strong>SPF record present:</strong>
+              {% if dns.get("spf_record_present") %}Yes{% else %}No{% endif %}
+            </li>
+            <li><strong>DMARC record present:</strong>
+              {% if dns.get("dmarc_record_present") %}Yes{% else %}No{% endif %}
+            </li>
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if enriched.get("whois") %}
+        <section class="case-section" style="margin-top: 1.5rem;">
+          <h3>WHOIS Summary</h3>
+          {% set whois = enriched.get("whois", {}) %}
+          <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+            <li><strong>Registrar:</strong> {{ whois.get("registrar") or "Unknown" }}</li>
+            <li><strong>Creation date:</strong> {{ whois.get("creation_date") or "Unknown" }}</li>
+            <li><strong>Organization:</strong> {{ whois.get("org") or "Unknown" }}</li>
+            <li><strong>Country:</strong> {{ whois.get("country") or "Unknown" }}</li>
+            <li><strong>Privacy protected:</strong>
+              {% if whois.get("is_privacy_protected") is true %}Yes
+              {% elif whois.get("is_privacy_protected") is false %}No
+              {% else %}Unknown{% endif %}
+            </li>
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if enriched.get("domaintools") %}
+        <section class="case-section" style="margin-top: 1.5rem;">
+          <h3>DomainTools-style Risk</h3>
+          {% set dt = enriched.get("domaintools", {}) %}
+          <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+            <li><strong>Risk score:</strong> {{ dt.get("risk_score") if dt.get("risk_score") is not none else "Unknown" }}</li>
+            <li><strong>Proximity score:</strong> {{ dt.get("proximity_score") if dt.get("proximity_score") is not none else "Unknown" }}</li>
+            <li><strong>Phishing hosting:</strong>
+              {% if dt.get("is_phishing_hosting") is true %}Yes
+              {% elif dt.get("is_phishing_hosting") is false %}No
+              {% else %}Unknown{% endif %}
+            </li>
+            <li><strong>Malware hosting:</strong>
+              {% if dt.get("is_malware_hosting") is true %}Yes
+              {% elif dt.get("is_malware_hosting") is false %}No
+              {% else %}Unknown{% endif %}
+            </li>
+            <li><strong>Domain parking:</strong>
+              {% if dt.get("is_parking") is true %}Yes
+              {% elif dt.get("is_parking") is false %}No
+              {% else %}Unknown{% endif %}
+            </li>
+          </ul>
+        </section>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <section class="case-timeline">
+    <h2>Timeline</h2>
+    {% if timeline %}
+      <ul class="timeline-list">
+        {% for event in timeline %}
+          <li class="timeline-item timeline-item--{{ event.kind }}">
+            <div class="timeline-meta">
+              <span class="timeline-timestamp">
+                {{ event.timestamp.strftime('%Y-%m-%d %H:%M:%S') if event.timestamp else "-" }}
+              </span>
+              <span class="timeline-kind">
+                {% if event.kind == "alert_created" %}
+                  Alert
+                {% elif event.kind == "action" %}
+                  Action
+                {% elif event.kind == "note" %}
+                  Note
+                {% else %}
+                  Event
+                {% endif %}
+              </span>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-title">{{ event.title }}</div>
+              {% if event.description %}
+                <div class="timeline-description">
+                  {{ event.description }}
+                </div>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p style="color: #7f8c8d; padding: 1rem;">No timeline events recorded for this case yet.</p>
+    {% endif %}
+  </section>
+
+  <style>
+    .case-timeline {
+      margin-top: 2rem;
+    }
+    .timeline-list {
+      list-style: none;
+      padding-left: 0;
+      border-left: 2px solid #ddd;
+      margin-left: 1rem;
+    }
+    .timeline-item {
+      margin-bottom: 1rem;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 0.5rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #999;
+    }
+    .timeline-item--alert_created::before {
+      background: #007bff;
+    }
+    .timeline-item--action::before {
+      background: #28a745;
+    }
+    .timeline-item--note::before {
+      background: #6c757d;
+    }
+    .timeline-meta {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 0.25rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .timeline-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .timeline-description {
+      font-size: 0.9rem;
+      color: #555;
+      white-space: pre-wrap;
+    }
+  </style>
+
+  <div class="case-detail" style="margin-top: 2rem;">
+    <h2>Add Note</h2>
+    <form method="post" action="/cases/{{ case.id }}/notes">
+      <div>
+        <label for="author">Author:</label>
+        <input type="text" id="author" name="author" required>
+      </div>
+      <div>
+        <label for="note">Note:</label>
+        <textarea id="note" name="note" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-success">Add Note</button>
+    </form>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,14 @@
+{
+  "alert_type": "outbound_beacon",
+  "host_id": "WORKSTATION-ADMIN-007",
+  "user_id": "svc_backup",
+  "dst_ip": "192.0.2.100",
+  "dst_domain": "c2-server.evil-domain.com",
+  "dst_port": 443,
+  "first_seen": "2025-01-15T08:00:00Z",
+  "last_seen": "2025-01-15T09:30:00Z",
+  "connections_count": 247,
+  "time_window_minutes": 90,
+  "process_name": "unknownapp.exe",
+  "process_path": "C:\\Users\\svc_backup\\AppData\\Roaming\\unknownapp.exe"
+}

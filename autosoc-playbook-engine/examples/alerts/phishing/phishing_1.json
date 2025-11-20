@@ -1,0 +1,6 @@
+{
+  "subject": "Urgent: Password Reset",
+  "sender": "security@fake.com",
+  "recipient": "employee@company.com",
+  "timestamp": "2023-10-27T10:00:00Z"
+}

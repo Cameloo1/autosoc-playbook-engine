@@ -1,0 +1,47 @@
+{
+  "185.220.100.123": {
+    "reputation": "suspicious",
+    "asn_type": "vpn"
+  },
+  "45.146.164.200": {
+    "reputation": "malicious",
+    "asn_type": "hosting"
+  },
+  "103.152.112.162": {
+    "reputation": "suspicious",
+    "asn_type": "hosting"
+  },
+  "185.220.100.50": {
+    "reputation": "malicious",
+    "asn_type": "hosting"
+  },
+  "198.51.100.200": {
+    "reputation": "malicious",
+    "asn_type": "hosting"
+  },
+  "192.0.2.150": {
+    "reputation": "suspicious",
+    "asn_type": "hosting"
+  },
+  "203.0.113.99": {
+    "reputation": "malicious",
+    "asn_type": "hosting"
+  },
+  "198.51.100.99": {
+    "reputation": "malicious",
+    "asn_type": "unknown"
+  },
+  "203.0.113.75": {
+    "reputation": "suspicious",
+    "asn_type": "hosting"
+  },
+  "192.0.2.100": {
+    "reputation": "malicious",
+    "asn_type": "hosting"
+  },
+  "203.0.113.50": {
+    "reputation": "malicious",
+    "asn_type": "unknown"
+  }
+}
+

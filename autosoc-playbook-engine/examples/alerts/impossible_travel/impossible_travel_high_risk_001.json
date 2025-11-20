@@ -1,0 +1,19 @@
+{
+  "alert_type": "impossible_travel",
+  "user_id": "admin",
+  "username": "admin",
+  "src_ip": "45.146.164.200",
+  "source_ip": "45.146.164.200",
+  "login_time": "2025-11-19T14:30:00Z",
+  "timestamp": "2025-11-19T14:30:00Z",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+  "device": "Linux Desktop",
+  "location": "Beijing, China",
+  "country": "CN",
+  "previous_login_ip": "192.168.1.50",
+  "previous_login_time": "2025-11-19T14:25:00Z",
+  "prev_timestamp": "2025-11-19T14:25:00Z",
+  "prev_location": "New York, USA",
+  "prev_country": "US"
+}
+

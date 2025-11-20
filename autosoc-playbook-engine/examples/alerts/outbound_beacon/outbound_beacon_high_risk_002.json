@@ -1,0 +1,15 @@
+{
+  "alert_type": "outbound_beacon",
+  "host_id": "WEB-SERVER-PROD-01",
+  "user_id": "apache",
+  "dst_ip": "203.0.113.99",
+  "dst_domain": "c2-beaconing-domain.info",
+  "dst_port": 53,
+  "first_seen": "2025-11-19T12:00:00Z",
+  "last_seen": "2025-11-19T18:30:00Z",
+  "connections_count": 203,
+  "time_window_minutes": 390,
+  "process_name": "cscript.exe",
+  "process_path": "/tmp/cscript.exe"
+}
+

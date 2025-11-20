@@ -1,0 +1,30 @@
+{
+  "alert_type": "phishing",
+  "sender": "security@bankofamerica-alerts.org",
+  "recipients": [
+    "cfo@company.com",
+    "treasurer@company.com",
+    "finance.director@company.com",
+    "accounting.manager@company.com"
+  ],
+  "subject": "Bank of America - Account Locked Due to Multiple Failed Login Attempts",
+  "body": "We have detected multiple failed login attempts on your Bank of America account.\n\nFor your security, we have temporarily locked your account.\n\nTo unlock your account, please click the link below and verify your identity:\n\nhttps://bankofamerica-alerts.org/unlock/account?id=987654\n\nAfter verification, you will need to reset your password.\n\nThis is an automated security measure. If you did not attempt to log in, please contact us immediately.\n\nRegards,\nBank of America Security Team",
+  "urls": [
+    "https://bankofamerica-alerts.org/unlock/account?id=987654",
+    "http://bankofamerica-alerts.org/login",
+    "http://www.bankofamerica-alerts.org/reset"
+  ],
+  "attachments": [
+    {
+      "filename": "verification_form.scr",
+      "hash": "b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7"
+    },
+    {
+      "filename": "security_document.js",
+      "hash": "c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8"
+    }
+  ],
+  "received_at": "2025-11-19T11:30:00Z",
+  "timestamp": "2025-11-19T11:30:00Z"
+}
+

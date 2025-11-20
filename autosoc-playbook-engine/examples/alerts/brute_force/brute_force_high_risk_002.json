@@ -1,0 +1,94 @@
+{
+  "alert_type": "brute_force",
+  "src_ip": "203.0.113.75",
+  "targeted_accounts": [
+    {
+      "username": "root",
+      "is_privileged": true,
+      "role": "root",
+      "attempts": [
+        {"timestamp": "2025-11-19T14:00:00Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:02Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:04Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:06Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:08Z", "result": "fail"}
+      ]
+    },
+    {
+      "username": "administrator",
+      "is_privileged": true,
+      "role": "administrator",
+      "attempts": [
+        {"timestamp": "2025-11-19T14:00:10Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:12Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:14Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:16Z", "result": "fail"}
+      ]
+    },
+    {
+      "username": "svc_account",
+      "is_privileged": true,
+      "role": "service",
+      "attempts": [
+        {"timestamp": "2025-11-19T14:00:18Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:20Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:22Z", "result": "fail"}
+      ]
+    },
+    {
+      "username": "employee1",
+      "is_privileged": false,
+      "role": "user",
+      "attempts": [
+        {"timestamp": "2025-11-19T14:00:24Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:26Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:28Z", "result": "fail"}
+      ]
+    },
+    {
+      "username": "employee2",
+      "is_privileged": false,
+      "role": "user",
+      "attempts": [
+        {"timestamp": "2025-11-19T14:00:30Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:32Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:34Z", "result": "fail"}
+      ]
+    },
+    {
+      "username": "employee3",
+      "is_privileged": false,
+      "role": "user",
+      "attempts": [
+        {"timestamp": "2025-11-19T14:00:36Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:38Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:40Z", "result": "fail"}
+      ]
+    },
+    {
+      "username": "employee4",
+      "is_privileged": false,
+      "role": "user",
+      "attempts": [
+        {"timestamp": "2025-11-19T14:00:42Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:44Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:46Z", "result": "fail"}
+      ]
+    },
+    {
+      "username": "employee5",
+      "is_privileged": false,
+      "role": "user",
+      "attempts": [
+        {"timestamp": "2025-11-19T14:00:48Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:50Z", "result": "fail"},
+        {"timestamp": "2025-11-19T14:00:52Z", "result": "fail"}
+      ]
+    }
+  ],
+  "failed_attempts": 32,
+  "time_window_minutes": 1,
+  "window_seconds": 60,
+  "suspected_method": "password_spray"
+}
+

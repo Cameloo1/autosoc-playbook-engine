@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <section>
+    <h1>Dashboard</h1>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Total Alerts</h3>
+        <div class="value">{{ stats.total_alerts }}</div>
+      </div>
+      <div class="stat-card">
+        <h3>Open Alerts</h3>
+        <div class="value">{{ stats.open_alerts }}</div>
+      </div>
+      <div class="stat-card">
+        <h3>Handled Alerts</h3>
+        <div class="value">{{ stats.handled_alerts }}</div>
+      </div>
+      <div class="stat-card">
+        <h3>Total Cases</h3>
+        <div class="value">{{ stats.total_cases }}</div>
+      </div>
+      <div class="stat-card">
+        <h3>Open Cases</h3>
+        <div class="value">{{ stats.open_cases }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recent Alerts</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Score</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if alerts %}
+          {% for alert in alerts %}
+            <tr>
+              <td>
+                {% if alert.case %}
+                  <a href="/cases/{{ alert.case.id }}">{{ alert.id }}</a>
+                {% else %}
+                  {{ alert.id }}
+                {% endif %}
+              </td>
+              <td>{{ alert.alert_type }}</td>
+              <td>
+                {% if alert.severity %}
+                  <span class="badge badge-{{ alert.severity.lower() }}">{{ alert.severity }}</span>
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td>{{ alert.status }}</td>
+              <td>{{ alert.score or "-" }}</td>
+              <td>{{ alert.created_at.strftime('%Y-%m-%d %H:%M:%S') if alert.created_at else "-" }}</td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 2rem; color: #7f8c8d;">
+              No alerts found
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
+

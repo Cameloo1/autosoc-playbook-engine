@@ -1,0 +1,15 @@
+{
+  "alert_type": "outbound_beacon",
+  "host_id": "DC-PRIMARY-01",
+  "user_id": "svc_sqlagent",
+  "dst_ip": "185.220.100.50",
+  "dst_domain": "c2-malware-campaign.net",
+  "dst_port": 443,
+  "first_seen": "2025-11-19T09:00:00Z",
+  "last_seen": "2025-11-19T17:30:00Z",
+  "connections_count": 342,
+  "time_window_minutes": 510,
+  "process_name": "powershell.exe",
+  "process_path": "C:\\Users\\svc_sqlagent\\AppData\\Roaming\\powershell.exe"
+}
+

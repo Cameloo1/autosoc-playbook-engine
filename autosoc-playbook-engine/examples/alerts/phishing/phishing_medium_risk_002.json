@@ -1,0 +1,17 @@
+{
+  "alert_type": "phishing",
+  "sender": "notifications@googledrive-update.com",
+  "recipients": [
+    "user1@company.com",
+    "user2@company.com"
+  ],
+  "subject": "Google Drive - Storage Quota Exceeded",
+  "body": "Your Google Drive storage quota has been exceeded.\n\nTo continue using Google Drive services, please upgrade your storage plan:\n\nhttps://googledrive-update.com/upgrade\n\nCurrent usage: 15.2 GB / 15 GB\n\nUpgrade now to avoid service interruption.",
+  "urls": [
+    "https://googledrive-update.com/upgrade"
+  ],
+  "attachments": [],
+  "received_at": "2025-11-19T13:45:00Z",
+  "timestamp": "2025-11-19T13:45:00Z"
+}
+

@@ -1,0 +1,27 @@
+{
+  "alert_type": "brute_force",
+  "src_ip": "198.51.100.75",
+  "targeted_accounts": [
+    {
+      "username": "guest",
+      "is_privileged": false,
+      "role": "user",
+      "attempts": [
+        {"timestamp": "2025-01-15T13:00:00Z", "result": "fail"},
+        {"timestamp": "2025-01-15T13:05:00Z", "result": "fail"}
+      ]
+    },
+    {
+      "username": "test_user",
+      "is_privileged": false,
+      "role": "user",
+      "attempts": [
+        {"timestamp": "2025-01-15T13:10:00Z", "result": "fail"}
+      ]
+    }
+  ],
+  "failed_attempts": 3,
+  "time_window_minutes": 30,
+  "window_seconds": 1800,
+  "suspected_method": "brute_force"
+}

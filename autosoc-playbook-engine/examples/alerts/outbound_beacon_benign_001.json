@@ -1,0 +1,14 @@
+{
+  "alert_type": "outbound_beacon",
+  "host_id": "WORKSTATION-USER-042",
+  "user_id": "john.doe",
+  "dst_ip": "8.8.8.8",
+  "dst_domain": "dns.google",
+  "dst_port": 53,
+  "first_seen": "2025-01-15T10:00:00Z",
+  "last_seen": "2025-01-15T10:15:00Z",
+  "connections_count": 42,
+  "time_window_minutes": 15,
+  "process_name": "chrome.exe",
+  "process_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+}
